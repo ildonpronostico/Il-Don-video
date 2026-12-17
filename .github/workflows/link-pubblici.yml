@@ -1,0 +1,24 @@
+# Link pubblici temporanei (72 ore, litterbox) per far scaricare reel e copertina a Metricool (scelta di Davide 17/12).
+name: Link pubblici per Metricool
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/link-pubblici.yml"]
+env:
+  FILE: "reel/2026-12-19-roma-juve.mp4 copertine/2026-12-19-roma-juve.jpg"
+jobs:
+  carica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Carica
+        run: |
+          for f in $FILE; do
+            test -f "$f" || { echo "manca $f"; exit 1; }
+            for i in 1 2 3; do
+              u=$(curl -sS --fail -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@$f" https://litterbox.catbox.moe/resources/internals/api.php) && break
+              sleep 5
+            done
+            echo "LINK $f $u"
+          done
