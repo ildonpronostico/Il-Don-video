@@ -20,5 +20,7 @@ jobs:
               u=$(curl -sS --fail -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@$f" https://litterbox.catbox.moe/resources/internals/api.php) && break
               sleep 5
             done
+            # riserva se litterbox è giù (Davide 17/12 ha approvato tmpfiles.org, link che scade in 60 minuti)
+            if [ -z "$u" ]; then u=$(curl -sS --fail -F "file=@$f" https://tmpfiles.org/api/v1/upload | python3 -c "import json,sys;print(json.load(sys.stdin)['data']['url'].replace('tmpfiles.org/','tmpfiles.org/dl/',1))"); fi
             echo "LINK $f $u"
           done
