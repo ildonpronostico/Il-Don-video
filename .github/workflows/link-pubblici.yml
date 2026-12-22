@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths: [".github/workflows/link-pubblici.yml"]
 env:
-  FILE: "reel/2026-12-19-roma-juve.mp4 copertine/2026-12-19-roma-juve.jpg"
+  FILE: "reel/2026-12-22-supercoppa-inter-lazio.mp4 copertine/2026-12-22-supercoppa-inter-lazio.jpg"
 jobs:
   carica:
     runs-on: ubuntu-latest
